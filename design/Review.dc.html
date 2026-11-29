@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicVoice · Check details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A75}a:hover{color:#085E5A}
+input::placeholder{color:#66758A}
+</style>
+</helmet>
+<div style="width: 390px; height: 1000px; box-sizing: border-box; background: #F4F6F8; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #0B2545; display: flex; flex-direction: column">
+  <div style="background: #0B2545; color: #FFFFFF; padding: 40px 12px 14px; display: flex; align-items: center; gap: 4px">
+    <a href="Report.dc.html" aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">Check details</h1>
+  </div>
+
+  <div style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; box-shadow: 0 1px 3px rgba(11,37,69,0.08); display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">Garbage Collection</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #546273">Department</span><span style="font-size: 16px; font-weight: 600">Sanitation</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #546273">Duration</span><span style="font-size: 16px; font-weight: 600">3 days</span></div>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #546273">Priority</span><span style="font-size: 16px; font-weight: 700; color: #A33B0B">High</span></div>
+      </div>
+    </div>
+
+    <div style="background: #FFF6E5; border: 2px solid #B7791F; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <label for="location" style="font-size: 20px; font-weight: 700">Where is this problem?</label>
+      <span style="font-size: 15px; color: #6B4A0E">We did not find a place in your message. Add street and area.</span>
+      <input id="location" type="text" value="{{ location }}" onChange="{{ onLocation }}" placeholder="Street name, area" style="width: 100%; box-sizing: border-box; min-height: 56px; padding: 0 16px; font-family: inherit; font-size: 18px; color: #0B2545; background: #FFFFFF; border: 1px solid #8A6A2A; border-radius: 12px">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="desc" style="font-size: 15px; font-weight: 600">Description <span style="font-weight: 400; color: #546273">(you can edit)</span></label>
+      <textarea id="desc" rows="3" style="width: 100%; box-sizing: border-box; resize: none; padding: 14px 16px; font-family: inherit; font-size: 17px; line-height: 1.5; color: #0B2545; background: #FFFFFF; border: 1px solid #C3CCD8; border-radius: 12px">Garbage not collected for 3 days; foul smell reported.</textarea>
+    </div>
+
+    <div style="background: #E9EDF2; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #46566B">Your words</span>
+      <p style="margin: 0; font-size: 16px; line-height: 1.55">“Anna, enga street-la moonu naala garbage collect pannala. Romba smell varudhu.”</p>
+    </div>
+
+    <a href="Confirm.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 58px; background: #0B7A75; color: #FFFFFF; border-radius: 16px; font-size: 19px; font-weight: 700; text-decoration: none">Continue</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { location: '' };
+}
+renderVals() {
+return {
+location: this.state.location,
+onLocation: (e) => this.setState({ location: e.target.value })
+};
+}
+}
+</script>
+</body>
+</html>

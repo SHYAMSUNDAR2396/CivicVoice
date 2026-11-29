@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicVoice · Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A75}a:hover{color:#085E5A}
+</style>
+</helmet>
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; padding: 56px; background: #FFFFFF; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #0B2545; display: flex; flex-direction: column; gap: 40px">
+  <h1 style="margin: 0; font-size: 36px; font-weight: 700">CivicVoice design system</h1>
+
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-size: 20px">Colour</h2>
+    <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; font-size: 14px">
+      <div><div style="height: 88px; border-radius: 14px; background: #0B2545"></div><p style="margin: 8px 0 0"><strong>Navy</strong><br>#0B2545 · headers, text</p></div>
+      <div><div style="height: 88px; border-radius: 14px; background: #0B7A75"></div><p style="margin: 8px 0 0"><strong>Teal</strong><br>#0B7A75 · primary action</p></div>
+      <div><div style="height: 88px; border-radius: 14px; background: #13A89E"></div><p style="margin: 8px 0 0"><strong>Bright teal</strong><br>#13A89E · brand mark only</p></div>
+      <div><div style="height: 88px; border-radius: 14px; background: #F4F6F8; border: 1px solid #DDE3EA"></div><p style="margin: 8px 0 0"><strong>Background</strong><br>#F4F6F8 · screens</p></div>
+      <div><div style="height: 88px; border-radius: 14px; background: #17603A"></div><p style="margin: 8px 0 0"><strong>Success</strong><br>#17603A · resolve, confirm</p></div>
+      <div><div style="height: 88px; border-radius: 14px; background: #A33B0B"></div><p style="margin: 8px 0 0"><strong>Alert</strong><br>#A33B0B · reject, high priority</p></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-size: 20px">Status chips (background / text)</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 700">
+      <span style="padding: 8px 14px; border-radius: 99px; background: #DCEBFB; color: #134A87">New · #DCEBFB / #134A87</span>
+      <span style="padding: 8px 14px; border-radius: 99px; background: #E9E5FA; color: #3F2F99">Assigned · #E9E5FA / #3F2F99</span>
+      <span style="padding: 8px 14px; border-radius: 99px; background: #FDEFD3; color: #7A4B00">In Progress · #FDEFD3 / #7A4B00</span>
+      <span style="padding: 8px 14px; border-radius: 99px; background: #DDF3E4; color: #17603A">Resolved · #DDF3E4 / #17603A</span>
+      <span style="padding: 8px 14px; border-radius: 99px; background: #0B2545; color: #FFFFFF">Citizen Verified · #0B2545 / #FFFFFF</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 20px">Type · Noto Sans + Noto Sans Tamil</h2>
+      <span style="font-size: 28px; font-weight: 700">Screen heading 28 / 700</span>
+      <span style="font-size: 20px; font-weight: 700">Card title 20 / 700</span>
+      <span style="font-size: 17px">Body text 17 / 400</span>
+      <span style="font-size: 14px; color: #546273">Label 13–14, secondary #546273</span>
+      <span lang="ta" style="font-size: 18px; line-height: 1.75">தமிழ் உரைக்கு 18, வரி இடைவெளி 1.75</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 20px">Controls</h2>
+      <button type="button" style="min-height: 58px; border: 0; border-radius: 16px; background: #0B7A75; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700">Primary · 58 high, radius 16</button>
+      <button type="button" style="min-height: 52px; border-radius: 16px; border: 1px solid #B8C2D0; background: #FFFFFF; color: #0B2545; font-family: inherit; font-size: 17px; font-weight: 600">Secondary · 52 high</button>
+      <label for="sample" style="font-size: 15px; font-weight: 600">Field label always visible</label>
+      <input id="sample" type="text" value="Chromepet Gandhi Street" style="min-height: 56px; padding: 0 16px; font-family: inherit; font-size: 18px; color: #0B2545; border: 1px solid #8795AA; border-radius: 12px">
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6">
+    <h2 style="margin: 0; font-size: 20px">Rules</h2>
+    <span>Touch targets at least 48 px. One primary action per screen. Cards: white, radius 18, soft shadow.</span>
+    <span>Screen padding 16–20 px. Gaps of 10–16 px between blocks.</span>
+    <span>Citizen screens follow the chosen language. Official screens are always English.</span>
+    <span>No in-app microphone: dictation is the external Wispr Flow bubble.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicVoice · Complaint status</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A75}a:hover{color:#085E5A}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; box-sizing: border-box; background: #F4F6F8; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #0B2545; display: flex; flex-direction: column">
+  <div style="background: #0B2545; color: #FFFFFF; padding: 40px 12px 14px; display: flex; align-items: center; gap: 4px">
+    <a href="MyComplaints.dc.html" aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">CV-2026-003</h1>
+  </div>
+
+  <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <div lang="ta" style="background: #0B2545; color: #FFFFFF; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <p style="margin: 0; font-size: 18px; line-height: 1.75; font-weight: 500">உங்கள் புகார் CV-2026-003 தீர்க்கப்பட்டது. குப்பை அகற்றப்பட்டது. பிரச்சனை சரியாகிவிட்டதா என்று உறுதிப்படுத்துங்கள்.</p>
+      <button type="button" onClick="{{ toggleSpeak }}" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 24px; background: #FFFFFF; color: #0B2545; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+        {{ speakLabel }}
+      </button>
+    </div>
+
+    <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+    <div lang="ta" style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(11,37,69,0.08)">
+      <button type="button" onClick="{{ accept }}" style="min-height: 60px; border: 0; border-radius: 16px; background: #17603A; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">ஆம், தீர்ந்தது</button>
+      <button type="button" onClick="{{ reject }}" style="min-height: 60px; border: 2px solid #A33B0B; border-radius: 16px; background: #FFFFFF; color: #A33B0B; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">இல்லை, இன்னும் தீரவில்லை</button>
+    </div>
+    </sc-if>
+    <sc-if value="{{ verified }}">
+    <div lang="ta" style="background: #DDF3E4; color: #17603A; border-radius: 16px; padding: 18px; font-size: 17px; font-weight: 700">தீர்வை உறுதி செய்தீர்கள். நன்றி.</div>
+    </sc-if>
+    <sc-if value="{{ reopened }}">
+    <div lang="ta" style="background: #FDEFD3; color: #7A4B00; border-radius: 16px; padding: 18px; font-size: 17px; font-weight: 700">புகார் மீண்டும் திறக்கப்பட்டது. பணி தொடர்கிறது.</div>
+    </sc-if>
+
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(11,37,69,0.08)">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Garbage Collection</h2>
+        <span style="font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: {{ chipBg }}; color: {{ chipFg }}; white-space: nowrap">{{ chipLabel }}</span>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">Garbage not collected for 3 days; foul smell reported.</p>
+      <p style="margin: 0; font-size: 15px; color: #46566B">Chromepet Gandhi Street · Ravi Kumar</p>
+      <div style="background: #F4F6F8; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; font-weight: 600; color: #46566B">Resolution remarks</span>
+        <span style="font-size: 16px">Garbage cleared and area disinfected.</span>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 3px rgba(11,37,69,0.08)">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Updates</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+        <li style="display: flex; gap: 12px"><span style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 4px; border-radius: 7px; background: #17603A"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">Resolved</strong><span style="font-size: 14px; color: #546273">29 Nov, 4:10 PM · Garbage cleared and area disinfected.</span></span></li>
+        <li style="display: flex; gap: 12px"><span style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 4px; border-radius: 7px; background: #B7791F"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">In Progress</strong><span style="font-size: 14px; color: #546273">29 Nov, 11:30 AM</span></span></li>
+        <li style="display: flex; gap: 12px"><span style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 4px; border-radius: 7px; background: #5B4BB7"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">Assigned</strong><span style="font-size: 14px; color: #546273">29 Nov, 10:05 AM · Ravi Kumar</span></span></li>
+        <li style="display: flex; gap: 12px"><span style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 4px; border-radius: 7px; background: #1D5FA8"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">New</strong><span style="font-size: 14px; color: #546273">29 Nov, 9:40 AM · Complaint registered</span></span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { answer: null, speaking: false };
+}
+renderVals() {
+const a = this.state.answer;
+return {
+pending: a === null,
+verified: a === 'yes',
+reopened: a === 'no',
+accept: () => this.setState({ answer: 'yes' }),
+reject: () => this.setState({ answer: 'no' }),
+speakLabel: this.state.speaking ? 'நிறுத்து' : 'மீண்டும் கேள்',
+toggleSpeak: () => this.setState({ speaking: !this.state.speaking }),
+chipLabel: a === 'yes' ? 'Verified by you' : a === 'no' ? 'In Progress' : 'Resolved',
+chipBg: a === 'yes' ? '#0B2545' : a === 'no' ? '#FDEFD3' : '#DDF3E4',
+chipFg: a === 'yes' ? '#FFFFFF' : a === 'no' ? '#7A4B00' : '#17603A'
+};
+}
+}
+</script>
+</body>
+</html>

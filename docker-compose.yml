@@ -1,0 +1,12 @@
+services:
+  civicvoice:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional: works without a .env file
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/civicvoice.db}
+    volumes:
+      - civicvoice-data:/data
+volumes:
+  civicvoice-data:

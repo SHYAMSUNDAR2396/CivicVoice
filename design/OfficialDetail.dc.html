@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CivicVoice · Official complaint detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Tamil:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B7A75}a:hover{color:#085E5A}
+</style>
+</helmet>
+<div style="width: 390px; height: 1560px; box-sizing: border-box; background: #F4F6F8; font-family: 'Noto Sans', 'Noto Sans Tamil', sans-serif; color: #0B2545; display: flex; flex-direction: column">
+  <div style="background: #0B2545; color: #FFFFFF; padding: 40px 12px 14px; display: flex; align-items: center; gap: 4px">
+    <a href="Dashboard.dc.html" aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums">CV-2026-004</h1>
+  </div>
+
+  <div style="flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 3px rgba(11,37,69,0.08)">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Garbage Collection</h2>
+        <span style="font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: {{ chipBg }}; color: {{ chipFg }}; white-space: nowrap">{{ status }}</span>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">Garbage not collected for 3 days; foul smell reported.</p>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+        <div><dt style="font-size: 13px; color: #546273">Location</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 600">Chromepet Gandhi Street</dd></div>
+        <div><dt style="font-size: 13px; color: #546273">Duration</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 600">3 days</dd></div>
+        <div><dt style="font-size: 13px; color: #546273">Department</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 600">Sanitation</dd></div>
+        <div><dt style="font-size: 13px; color: #546273">Priority</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #A33B0B">High</dd></div>
+        <div><dt style="font-size: 13px; color: #546273">Submitted</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 600">29 Nov, 9:40 AM</dd></div>
+        <div><dt style="font-size: 13px; color: #546273">Officer</dt><dd style="margin: 2px 0 0; font-size: 16px; font-weight: 600">{{ officerName }}</dd></div>
+      </dl>
+    </div>
+
+    <div style="background: #E9EDF2; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 600; color: #46566B">Citizen's original words (unchanged)</span>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6">“Anna, enga street-la moonu naala garbage collect pannala. Romba smell varudhu.”</p>
+    </div>
+
+    <div style="background: #FFFFFF; border: 2px solid #0B7A75; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">Next action</h2>
+      <sc-if value="{{ isNew }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="officer" style="font-size: 15px; font-weight: 600">Assign an officer</label>
+          <select id="officer" value="{{ officer }}" onChange="{{ onOfficer }}" style="width: 100%; min-height: 54px; padding: 0 14px; font-family: inherit; font-size: 17px; color: #0B2545; background: #FFFFFF; border: 1px solid #8795AA; border-radius: 12px">
+            <option value="Ravi Kumar">Ravi Kumar</option>
+            <option value="Priya Devi">Priya Devi</option>
+            <option value="Mohammed Ali">Mohammed Ali</option>
+          </select>
+          <button type="button" onClick="{{ assign }}" style="min-height: 56px; border: 0; border-radius: 14px; background: #0B7A75; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Assign</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isAssigned }}">
+        <button type="button" onClick="{{ start }}" style="min-height: 56px; border: 0; border-radius: 14px; background: #0B7A75; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Start work (In Progress)</button>
+      </sc-if>
+      <sc-if value="{{ isProgress }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="remarks" style="font-size: 15px; font-weight: 600">Resolution remarks <span style="color: #A33B0B">(required)</span></label>
+          <textarea id="remarks" rows="3" value="{{ remarks }}" onChange="{{ onRemarks }}" style="width: 100%; box-sizing: border-box; resize: none; padding: 12px 14px; font-family: inherit; font-size: 16px; color: #0B2545; border: 1px solid #8795AA; border-radius: 12px"></textarea>
+          <sc-if value="{{ needsRemarks }}">
+            <span role="alert" style="font-size: 14px; color: #A33B0B; font-weight: 600">Enter what was done before resolving.</span>
+          </sc-if>
+          <button type="button" onClick="{{ resolve }}" style="min-height: 56px; border: 0; border-radius: 14px; background: #17603A; color: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Mark Resolved</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isResolved }}">
+        <p style="margin: 0; font-size: 16px; line-height: 1.5">Waiting for the citizen to confirm the fix.</p>
+      </sc-if>
+    </div>
+
+    <div style="background: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 1px 3px rgba(11,37,69,0.08)">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 700">History</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+        <sc-for list="{{ history }}" as="h" hint-placeholder-count="1">
+          <li style="display: flex; gap: 12px"><span style="width: 14px; height: 14px; flex-shrink: 0; margin-top: 4px; border-radius: 7px; background: {{ h.dot }}"></span><span style="display: flex; flex-direction: column"><strong style="font-size: 16px">{{ h.title }}</strong><span style="font-size: 14px; color: #546273">{{ h.note }}</span></span></li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { status: 'New', officer: 'Ravi Kumar', remarks: '', tried: false, history: [{ title: 'New', note: 'Complaint registered', dot: '#1D5FA8' }] };
+}
+advance(status, note, dot) {
+this.setState({ status, history: [{ title: status, note, dot }].concat(this.state.history) });
+}
+renderVals() {
+const s = this.state;
+const chips = { 'New': ['#DCEBFB', '#134A87'], 'Assigned': ['#E9E5FA', '#3F2F99'], 'In Progress': ['#FDEFD3', '#7A4B00'], 'Resolved': ['#DDF3E4', '#17603A'] };
+return {
+status: s.status,
+chipBg: chips[s.status][0],
+chipFg: chips[s.status][1],
+officer: s.officer,
+officerName: s.status === 'New' ? 'Not assigned' : s.officer,
+onOfficer: (e) => this.setState({ officer: e.target.value }),
+remarks: s.remarks,
+onRemarks: (e) => this.setState({ remarks: e.target.value, tried: false }),
+needsRemarks: s.tried && !s.remarks.trim(),
+isNew: s.status === 'New',
+isAssigned: s.status === 'Assigned',
+isProgress: s.status === 'In Progress',
+isResolved: s.status === 'Resolved',
+assign: () => this.advance('Assigned', 'Assigned to ' + s.officer, '#5B4BB7'),
+start: () => this.advance('In Progress', 'Work started', '#B7791F'),
+resolve: () => s.remarks.trim() ? this.advance('Resolved', s.remarks.trim(), '#17603A') : this.setState({ tried: true }),
+history: s.history
+};
+}
+}
+</script>
+</body>
+</html>
