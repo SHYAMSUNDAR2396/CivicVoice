@@ -105,3 +105,14 @@ def test_missing_location_422():
     r = c.post("/api/complaints", json={"original_transcript": DEMO})
     assert r.status_code == 422 and "Location" in r.json()["detail"]
     assert c.post("/api/complaints", json={"original_transcript": ""}).status_code == 422
+
+
+def test_official_password(monkeypatch):
+    id = new()["id"]
+    assert c.post("/api/official/login").status_code == 200  # unset: open
+    monkeypatch.setenv("OFFICIAL_PASSWORD", "test-only")
+    assert c.post("/api/official/login").status_code == 401
+    assign = lambda extra: c.patch(f"/api/complaints/{id}/assign", json={"officer": "Ravi Kumar"}, headers=OFFICIAL | extra)
+    assert assign({"X-Official-Password": "wrong"}).status_code == 401
+    assert assign({"X-Official-Password": "test-only"}).status_code == 200
+    assert c.post("/api/official/login", headers={"X-Official-Password": "test-only"}).status_code == 200

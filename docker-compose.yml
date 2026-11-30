@@ -6,6 +6,7 @@ services:
     environment:
       # Optional: works without a .env file
       DATABASE_URL: ${DATABASE_URL:-sqlite:////data/civicvoice.db}
+      OFFICIAL_PASSWORD: ${OFFICIAL_PASSWORD:-}
     volumes:
       - civicvoice-data:/data
 volumes:

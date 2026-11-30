@@ -25,6 +25,14 @@ class ApiService {
 
   final Dio _dio;
 
+  /// Kept in memory only; asked again after an app restart.
+  static String _officialPassword = '';
+
+  Future<void> officialLogin(String password) async {
+    _officialPassword = password;
+    await _call('POST', '/official/login', (_) {}, role: 'official');
+  }
+
   Future<T> _call<T>(
     String method,
     String path,
@@ -38,7 +46,13 @@ class ApiService {
         path,
         data: data,
         queryParameters: query,
-        options: Options(method: method, headers: {'X-Demo-Role': ?role}),
+        options: Options(
+          method: method,
+          headers: {
+            'X-Demo-Role': ?role,
+            if (role == 'official') 'X-Official-Password': _officialPassword,
+          },
+        ),
       );
       return parse(r.data);
     } on DioException catch (e) {

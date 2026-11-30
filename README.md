@@ -16,6 +16,26 @@ No secret keys and no `.env` file are needed; see `.env.example` for the one opt
 The first build downloads the Flutter image, so it takes several minutes.
 Wispr Flow dictation is for the Android app; in the browser, type the complaint.
 
+## Host it online (Render)
+
+1. Sign in at https://render.com with GitHub.
+2. **New > Web Service**, pick the `CivicVoice` repository, branch `main`.
+3. Language: **Docker** (it uses the `Dockerfile`; leave build and start commands empty). Instance type: **Free**.
+4. Environment variables: add `OFFICIAL_PASSWORD` with a password of your choice (letters and numbers). Never commit it.
+5. Optional: set the health check path to `/api/health`. Deploy; the first build takes several minutes.
+6. Open the `https://<name>.onrender.com` address Render shows.
+
+Android APK for the hosted app:
+
+```bash
+cd mobile
+flutter build apk --release --dart-define=API_BASE_URL=https://<name>.onrender.com/api
+```
+
+The file is `mobile/build/app/outputs/flutter-apk/app-release.apk`.
+
+On the free plan the service sleeps when idle (the first request is slow) and saved complaints are lost on restart or redeploy.
+
 ## Setup (once)
 
 Needs Python 3.12, Flutter (Dart 3.10.8+), the Android SDK, and an Android phone or emulator. For dictation, install Wispr Flow on the phone.
@@ -119,7 +139,7 @@ cd mobile && flutter analyze && flutter test
 
 ## Known limitations
 
-- No real authentication. Roles are a demo `X-Demo-Role` header that anyone can send.
+- No user accounts. Roles are a demo `X-Demo-Role` header. Setting `OFFICIAL_PASSWORD` protects the official screens and actions with one shared password; reading complaints stays open to anyone.
 - Every complaint is visible to everyone, including "My Complaints".
 - Cleartext HTTP, open CORS. Local demo only.
 - Tamil and Tanglish dictation depend on Wispr Flow; the app has no speech recognition of its own.

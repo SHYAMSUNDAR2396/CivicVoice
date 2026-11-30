@@ -1,7 +1,7 @@
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -24,6 +24,11 @@ api = APIRouter(prefix="/api")
 
 @api.get("/health")
 def health():
+    return {"status": "ok"}
+
+
+@api.post("/official/login", dependencies=[Depends(complaints.official_password)])
+def official_login():
     return {"status": "ok"}
 
 

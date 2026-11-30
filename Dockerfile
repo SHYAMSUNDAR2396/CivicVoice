@@ -15,4 +15,4 @@ COPY backend/app ./app
 COPY --from=web /app/build/web ./web
 ENV STATIC_DIR=/srv/web
 EXPOSE 3000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3000"]
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-3000}"]

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
+import '../services/api_service.dart';
 import '../theme.dart';
 import '../utils/strings.dart';
 import '../widgets/screen_body.dart';
@@ -72,6 +74,31 @@ class _RoleCard extends StatelessWidget {
   final IconData icon;
   final bool light;
 
+  /// Opens the official side, asking for a password only if the server wants one.
+  Future<void> _openOfficial(BuildContext context) async {
+    final api = context.read<ApiService>();
+    var password = '';
+    while (true) {
+      try {
+        await api.officialLogin(password);
+        if (context.mounted) context.go('/official');
+        return;
+      } on ApiException catch (e) {
+        if (!context.mounted) return;
+        if (e.message != 'Wrong official password') {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('en', e.message))));
+          return;
+        }
+        final entered = await showDialog<String>(
+          context: context,
+          builder: (_) => _PasswordDialog(wrong: password.isNotEmpty),
+        );
+        if (entered == null || !context.mounted) return;
+        password = entered;
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final fg = light ? navy : Colors.white;
@@ -84,7 +111,7 @@ class _RoleCard extends StatelessWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.go('/$role'),
+        onTap: () => role == 'official' ? _openOfficial(context) : context.go('/$role'),
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Row(
@@ -117,4 +144,32 @@ class _RoleCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PasswordDialog extends StatefulWidget {
+  const _PasswordDialog({required this.wrong});
+  final bool wrong;
+
+  @override
+  State<_PasswordDialog> createState() => _PasswordDialogState();
+}
+
+class _PasswordDialogState extends State<_PasswordDialog> {
+  String _value = '';
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Official sign in'),
+    content: TextField(
+      autofocus: true,
+      obscureText: true,
+      decoration: InputDecoration(labelText: 'Password', errorText: widget.wrong ? 'Wrong password' : null),
+      onChanged: (v) => _value = v,
+      onSubmitted: (v) => Navigator.pop(context, v),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+      TextButton(onPressed: () => Navigator.pop(context, _value), child: const Text('Sign in')),
+    ],
+  );
 }

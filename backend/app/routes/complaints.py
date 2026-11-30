@@ -1,3 +1,5 @@
+import os
+import secrets
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -13,8 +15,17 @@ from ..services.classifier import analyze
 router = APIRouter(prefix="/complaints")
 
 
+def official_password(x_official_password: str = Header("")):
+    # ponytail: one shared password, no attempt limit; per-user accounts if this ever holds real data
+    expected = os.getenv("OFFICIAL_PASSWORD")
+    if expected and not secrets.compare_digest(x_official_password.encode(), expected.encode()):
+        raise HTTPException(401, "Wrong official password")
+
+
 def role(*allowed):
-    def check(x_demo_role: str | None = Header(None)):
+    def check(x_demo_role: str | None = Header(None), x_official_password: str = Header("")):
+        if x_demo_role == "official":
+            official_password(x_official_password)
         if x_demo_role not in allowed:
             raise HTTPException(403, f"This action requires X-Demo-Role: {' or '.join(allowed)}")
         return x_demo_role
