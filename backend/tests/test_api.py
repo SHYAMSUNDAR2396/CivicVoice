@@ -1,11 +1,13 @@
 import os
 import tempfile
+import threading
+import urllib.request
 
 os.environ["DATABASE_URL"] = f"sqlite:///{tempfile.mkdtemp()}/test.db"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.main import app  # noqa: E402
+from app.main import app, keep_awake  # noqa: E402
 from app.services.classifier import analyze  # noqa: E402
 
 DEMO = "Anna, enga street-la moonu naala garbage collect pannala. Romba smell varudhu."
@@ -116,3 +118,17 @@ def test_official_password(monkeypatch):
     assert assign({"X-Official-Password": "wrong"}).status_code == 401
     assert assign({"X-Official-Password": "test-only"}).status_code == 200
     assert c.post("/api/official/login", headers={"X-Official-Password": "test-only"}).status_code == 200
+
+
+def test_keep_awake_survives_failed_ping(monkeypatch):
+    calls, stop = [], threading.Event()
+
+    def fake(url, timeout):
+        calls.append(url)
+        if len(calls) == 2:
+            stop.set()
+        raise OSError("down")
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    keep_awake("http://x/api/health", stop, every=0)
+    assert calls == ["http://x/api/health"] * 2

@@ -1,4 +1,7 @@
+import logging
 import os
+import threading
+import urllib.request
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI
@@ -10,10 +13,25 @@ from .database import Base, engine
 from .routes import complaints, dashboard
 
 
+def keep_awake(url, stop, every=600):
+    # ponytail: self-ping so Render's free plan doesn't idle out; cannot wake a stopped service.
+    # Use a paid instance or an outside monitor if this stops being enough.
+    while not stop.wait(every):
+        try:
+            urllib.request.urlopen(url, timeout=30).close()
+        except OSError as e:
+            logging.getLogger("uvicorn.error").warning("keep-awake ping failed: %s", e)
+
+
 @asynccontextmanager
 async def lifespan(app):
     Base.metadata.create_all(engine)
+    stop = threading.Event()
+    # Render sets RENDER_EXTERNAL_URL; elsewhere this stays off.
+    if url := os.getenv("RENDER_EXTERNAL_URL"):
+        threading.Thread(target=keep_awake, args=(f"{url}/api/health", stop), daemon=True).start()
     yield
+    stop.set()
 
 
 app = FastAPI(title="CivicVoice", lifespan=lifespan)

@@ -34,7 +34,7 @@ flutter build apk --release --dart-define=API_BASE_URL=https://<name>.onrender.c
 
 The file is `mobile/build/app/outputs/flutter-apk/app-release.apk`.
 
-On the free plan the service sleeps when idle (the first request is slow) and saved complaints are lost on restart or redeploy.
+On Render the app pings its own `/api/health` every 10 minutes to avoid idling (it cannot wake a service that is already stopped). The free service can still restart (the first request is then slow) and saved complaints are lost on restart or redeploy.
 
 ## Setup (once)
 
